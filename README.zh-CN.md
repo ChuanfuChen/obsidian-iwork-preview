@@ -7,7 +7,7 @@
 ![渲染对比：左侧为浏览器直接拉伸，右侧为本插件 3× 重采样 + 亮度锐化](./screenshots/cover-compare.png)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-1.3.1-orange.svg)](./manifest.json)
+[![Version](https://img.shields.io/badge/version-1.3.2-orange.svg)](./manifest.json)
 [![Obsidian](https://img.shields.io/badge/Obsidian-%E2%89%A5%201.4.0-5c64cc.svg)](https://obsidian.md)
 
 ---
@@ -38,7 +38,7 @@
 
 ### 方式二：手动安装
 
-1. 从 [Releases](https://github.com/ChuanfuChen/obsidian-iwork-preview/releases) 下载最新的 `iwork-preview-1.3.1.zip`；
+1. 从 [Releases](https://github.com/ChuanfuChen/obsidian-iwork-preview/releases) 下载最新的 `iwork-preview-1.3.2.zip`；
 2. 解压得到 `iwork-preview/` 文件夹，放入仓库的 `.obsidian/plugins/` 目录，保证层级为：
    ```
    <你的仓库>/.obsidian/plugins/iwork-preview/

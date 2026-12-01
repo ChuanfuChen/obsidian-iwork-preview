@@ -1,7 +1,7 @@
 {
   "id": "iwork-preview",
   "name": "iWork Preview",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "minAppVersion": "1.4.0",
   "description": "Preview Apple iWork files (Pages / Numbers / Keynote): high-quality cover, zoom/pan, embedded media browser and one-click export.",
   "author": "ChuanfuChen",

@@ -3,6 +3,11 @@
 All notable changes to this plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.2] - 2026-12-01
+
+### Fixed
+- Removed the settings-tab heading that repeated the plugin name (community rule: the plugin name must not appear in settings headings).
+
 ## [1.3.1] - 2026-12-01
 
 ### Fixed

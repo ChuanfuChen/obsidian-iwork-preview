@@ -7,7 +7,7 @@ Preview Apple iWork documents directly inside Obsidian: `.pages`, `.numbers`, `.
 ![Comparison: left is direct browser stretching, right is this plugin's 3× resampling plus luminance sharpening](./screenshots/cover-compare.png)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-1.3.1-orange.svg)](./manifest.json)
+[![Version](https://img.shields.io/badge/version-1.3.2-orange.svg)](./manifest.json)
 [![Obsidian](https://img.shields.io/badge/Obsidian-%E2%89%A5%201.4.0-5c64cc.svg)](https://obsidian.md)
 
 ---
@@ -38,7 +38,7 @@ Preview Apple iWork documents directly inside Obsidian: `.pages`, `.numbers`, `.
 
 ### Option 2: Manual
 
-1. Download the latest `iwork-preview-1.3.1.zip` from [Releases](https://github.com/ChuanfuChen/obsidian-iwork-preview/releases);
+1. Download the latest `iwork-preview-1.3.2.zip` from [Releases](https://github.com/ChuanfuChen/obsidian-iwork-preview/releases);
 2. Extract the `iwork-preview/` folder into `.obsidian/plugins/` of your vault, so the layout is:
    ```
    <vault>/.obsidian/plugins/iwork-preview/

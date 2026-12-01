@@ -42,8 +42,6 @@ export class IworkSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    new Setting(containerEl).setName("iWork Preview").setHeading();
-
     new Setting(containerEl)
       .setName("默认缩放方式")
       .setDesc("打开文件时，封面图是否自动铺满预览区域。")
