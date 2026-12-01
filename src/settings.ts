@@ -42,7 +42,7 @@ export class IworkSettingTab extends PluginSettingTab {
     const { containerEl } = this;
     containerEl.empty();
 
-    containerEl.createEl("h2", { text: "iWork Preview 设置" });
+    new Setting(containerEl).setName("iWork Preview").setHeading();
 
     new Setting(containerEl)
       .setName("默认缩放方式")
@@ -123,7 +123,6 @@ export class IworkSettingTab extends PluginSettingTab {
         slider
           .setLimits(0, 200, 10)
           .setValue(this.plugin.settings.maxMediaCount)
-          .setDynamicTooltip()
           .onChange(async (value) => {
             this.plugin.settings.maxMediaCount = value;
             await this.plugin.saveSettings();
@@ -137,7 +136,6 @@ export class IworkSettingTab extends PluginSettingTab {
         slider
           .setLimits(8, 160, 8)
           .setValue(this.plugin.settings.maxFileSizeMB)
-          .setDynamicTooltip()
           .onChange(async (value) => {
             this.plugin.settings.maxFileSizeMB = value;
             await this.plugin.saveSettings();

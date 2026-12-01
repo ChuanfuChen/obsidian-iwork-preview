@@ -326,6 +326,9 @@ class Setting {
   setName() {
     return this;
   }
+  setHeading() {
+    return this;
+  }
   setDesc() {
     return this;
   }

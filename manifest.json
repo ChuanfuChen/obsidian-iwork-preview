@@ -1,9 +1,9 @@
 {
   "id": "iwork-preview",
   "name": "iWork Preview",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "minAppVersion": "1.4.0",
-  "description": "Preview Apple iWork files (Pages / Numbers / Keynote) in Obsidian: high-quality cover, zoom/pan, embedded media browser and one-click export.",
+  "description": "Preview Apple iWork files (Pages / Numbers / Keynote): high-quality cover, zoom/pan, embedded media browser and one-click export.",
   "author": "ChuanfuChen",
   "authorUrl": "https://github.com/ChuanfuChen",
   "isDesktopOnly": false

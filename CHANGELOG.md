@@ -3,6 +3,18 @@
 All notable changes to this plugin are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/), and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] - 2026-12-01
+
+### Fixed
+- Manifest description no longer contains the word "Obsidian" (community directory requirement).
+- Removed `detachLeavesOfType` from `onunload`; detaching leaves there resets tabs the user has moved.
+- Settings heading now uses `Setting().setHeading()` instead of a raw `<h2>`.
+
+### Changed
+- Dropped the noisy load-time console log; diagnostic command output is kept.
+- Canvas creation now uses Obsidian's `createEl` helper instead of `document.createElement`.
+- Removed the deprecated `setDynamicTooltip()` from sliders.
+
 ## [1.3.0] - 2026-12-01
 
 ### Added

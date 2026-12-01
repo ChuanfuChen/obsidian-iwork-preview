@@ -1,6 +1,6 @@
 {
   "name": "obsidian-iwork-preview",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Preview Apple iWork files (.pages / .numbers / .key / .keynote) inside Obsidian.",
   "main": "main.js",
   "private": true,

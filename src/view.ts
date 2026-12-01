@@ -62,7 +62,7 @@ function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
   if (bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength) {
     return bytes.buffer as ArrayBuffer;
   }
-  return bytes.slice().buffer as ArrayBuffer;
+  return bytes.slice().buffer;
 }
 
 /**
@@ -121,7 +121,7 @@ function unsharpLuma(ctx: CanvasRenderingContext2D, w: number, h: number, amount
  * 再轻微提一点对比度，放大后画面更"实"。
  * 返回 null 表示不适用（原图已足够大，或环境不支持 canvas）。
  */
-function renderEnhanced(img: HTMLImageElement, sharpen: number): HTMLCanvasElement | null {
+function renderEnhanced(img: HTMLImageElement, sharpen: number, parent: HTMLElement): HTMLCanvasElement | null {
   try {
     const natW = img.naturalWidth;
     const natH = img.naturalHeight;
@@ -134,7 +134,7 @@ function renderEnhanced(img: HTMLImageElement, sharpen: number): HTMLCanvasEleme
     const w = Math.round(natW * scale);
     const h = Math.round(natH * scale);
 
-    const canvas = document.createElement("canvas");
+    const canvas = parent.createEl("canvas");
     canvas.width = w;
     canvas.height = h;
     const ctx = canvas.getContext("2d");
@@ -646,7 +646,7 @@ export class IworkView extends FileView {
       this.layerEl.style.height = `${this.natH}px`;
 
       const enhanced = this.plugin.settings.enhancePreview
-        ? renderEnhanced(img, SHARPEN_AMOUNT[this.plugin.settings.sharpenStrength] ?? 0.35)
+        ? renderEnhanced(img, SHARPEN_AMOUNT[this.plugin.settings.sharpenStrength] ?? 0.35, this.layerEl)
         : null;
       if (enhanced) {
         this.layerEl.appendChild(enhanced);

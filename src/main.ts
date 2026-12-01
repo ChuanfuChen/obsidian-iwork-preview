@@ -61,13 +61,6 @@ export default class IworkPreviewPlugin extends Plugin {
       console.error("[iWork Preview] 注册文件变更监听失败", error);
     }
 
-    const active = IWORK_EXTENSIONS.filter((ext) => !this.conflicts.includes(ext))
-      .map((ext) => "." + ext)
-      .join(", ");
-    console.info(
-      `[iWork Preview] v${this.manifest.version} 已加载｜目录：${this.manifest.dir ?? "?"}｜接管扩展名：${active || "无"}`
-    );
-
     if (this.conflicts.length > 0) {
       new Notice(
         `iWork Preview：扩展名 ${this.conflicts.map((e) => "." + e).join("、")} 已被其他插件占用，` +
@@ -75,10 +68,6 @@ export default class IworkPreviewPlugin extends Plugin {
         12000
       );
     }
-  }
-
-  onunload(): void {
-    this.app.workspace.detachLeavesOfType(VIEW_TYPE_IWORK);
   }
 
   /** 注册视图与扩展名；冲突时跳过而不是抛错 */
