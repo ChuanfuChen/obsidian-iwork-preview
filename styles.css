@@ -1,0 +1,436 @@
+/* ================================================================
+   iWork Preview — 样式
+   全部基于 Obsidian 的主题变量，自动适配明暗主题与社区配色。
+   ================================================================ */
+
+.iwork-view {
+  padding: 0;
+  overflow: hidden;
+}
+
+.iwork-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  outline: none;
+}
+
+/* ---------------------------- 工具栏 ---------------------------- */
+
+.iwork-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+}
+
+.iwork-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.iwork-badge {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: #fff;
+}
+
+.iwork-badge-pages {
+  background-color: #e59a34;
+}
+
+.iwork-badge-numbers {
+  background-color: #3a9d5d;
+}
+
+.iwork-badge-keynote {
+  background-color: #3d7fd9;
+}
+
+.iwork-badge-unknown {
+  background-color: var(--background-modifier-border);
+  color: var(--text-muted);
+}
+
+.iwork-name {
+  font-size: 13px;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.iwork-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+.iwork-btn {
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.iwork-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.iwork-divider {
+  width: 1px;
+  height: 16px;
+  margin: 0 4px;
+  background-color: var(--background-modifier-border);
+}
+
+.iwork-zoom-label {
+  min-width: 44px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------- 主区域 ---------------------------- */
+
+.iwork-main {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.iwork-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  background-color: var(--background-secondary);
+}
+
+.iwork-stage:not(.is-empty) {
+  cursor: grab;
+}
+
+.iwork-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.iwork-stage.is-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  padding: 16px;
+  cursor: default;
+}
+
+/* 渲染图层：缩放/平移作用在这一层，内部是 <img> 或增强后的 <canvas> */
+.iwork-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max-content;
+  height: max-content;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 50%;
+  user-select: none;
+  will-change: transform;
+}
+
+.iwork-img {
+  display: block;
+  max-width: none;
+  max-height: none;
+  border-radius: 2px;
+  background-color: var(--background-primary);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28);
+  user-select: none;
+  -webkit-user-drag: none;
+  /* 交给浏览器做高质量重采样，不强制像素化 */
+  image-rendering: auto;
+}
+
+.iwork-loading {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ---------------------------- 空状态 / 结构 ---------------------------- */
+
+.iwork-empty {
+  width: 100%;
+  max-width: 620px;
+  margin: auto;
+  padding: 20px 24px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.iwork-empty h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.iwork-empty p {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+}
+
+.iwork-empty-hint {
+  font-size: 12px;
+}
+
+.iwork-structure {
+  max-height: 40vh;
+  margin: 8px 0 12px;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.iwork-structure li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--background-modifier-border);
+  font-size: 12px;
+}
+
+.iwork-structure code {
+  overflow: hidden;
+  color: var(--text-normal);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.iwork-structure-size {
+  flex: 0 0 auto;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------- PDF 封面 ---------------------------- */
+
+.iwork-stage.is-pdf {
+  overflow: hidden;
+  padding: 0;
+}
+
+.iwork-pdf {
+  position: absolute;
+  inset: 0 0 42px 0;
+  width: 100%;
+  height: calc(100% - 42px);
+  border: none;
+  background-color: var(--background-primary);
+}
+
+.iwork-pdf-hint {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.iwork-pdf-label {
+  flex: 0 0 auto;
+  color: var(--text-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.iwork-pdf-tip {
+  flex: 1 1 auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------- 媒体抽屉 ---------------------------- */
+
+.iwork-drawer {
+  display: flex;
+  flex: 0 0 268px;
+  flex-direction: column;
+  width: 268px;
+  border-left: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+}
+
+.iwork-drawer.is-hidden {
+  display: none;
+}
+
+.iwork-drawer-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.iwork-drawer-title {
+  flex: 1 1 auto;
+}
+
+.iwork-drawer-action {
+  padding: 2px 6px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--interactive-normal);
+  color: var(--text-normal);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.iwork-drawer-action:hover {
+  background-color: var(--interactive-hover);
+}
+
+.iwork-media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 8px;
+  overflow-y: auto;
+  align-content: start;
+}
+
+.iwork-media-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--background-secondary);
+  cursor: pointer;
+}
+
+.iwork-media-item:hover {
+  box-shadow: 0 0 0 2px var(--interactive-accent);
+}
+
+.iwork-media-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.iwork-media-unsupported {
+  color: var(--text-faint);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+.iwork-media-hint {
+  grid-column: 1 / -1;
+  padding: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ---------------------------- 状态栏 ---------------------------- */
+
+.iwork-status {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  overflow: hidden;
+  border-top: 1px solid var(--background-modifier-border);
+  background-color: var(--background-primary);
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------------------------- 媒体弹窗 ---------------------------- */
+
+.iwork-modal-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 58vh;
+  padding: 8px;
+  overflow: auto;
+  border-radius: 6px;
+  background-color: var(--background-secondary);
+}
+
+.iwork-modal-img {
+  max-width: 100%;
+  height: auto;
+}
+
+.iwork-modal-unsupported {
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.iwork-modal-meta {
+  display: flex;
+  gap: 16px;
+  margin: 10px 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.iwork-modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+/* ---------------------------- 窄屏适配 ---------------------------- */
+
+@media (max-width: 760px) {
+  .iwork-drawer {
+    flex-basis: 200px;
+    width: 200px;
+  }
+
+  .iwork-media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .iwork-zoom-label {
+    display: none;
+  }
+}
