@@ -1,5 +1,7 @@
 # iWork Preview
 
+![iwork-preview-cover](iwork-preview-cover.png)
+
 **[English](./README.md) · 简体中文**
 
 在 Obsidian 里直接预览 Apple 办公套件文件：`.pages`、`.numbers`、`.key`、`.keynote`。点开即见文档封面，支持缩放、平移、内嵌媒体浏览与一键导出；纯本地运行，不联网、不上传。

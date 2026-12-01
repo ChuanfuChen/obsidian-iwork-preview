@@ -1,5 +1,7 @@
 # iWork Preview
 
+![iwork-preview-cover](iwork-preview-cover.png)
+
 **[简体中文](./README.zh-CN.md) · English**
 
 Preview Apple iWork documents directly inside Obsidian: `.pages`, `.numbers`, `.key`, `.keynote`. Open a file to see its cover, zoom and pan, browse embedded media and export in one click. Fully local — no network requests, no uploads.
